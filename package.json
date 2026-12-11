@@ -17,16 +17,14 @@
   },
   "devDependencies": {
     "gh-pages": "^0.12.0",
-    "node-sass": "^4.5.2",
     "npm-run-all": "^4.0.2",
-    "react-scripts": "1.0.7"
+    "react-scripts": "1.0.7",
+    "sass": "^1.80.0"
   },
   "scripts": {
-    "build-css": "node-sass src/ -o src/",
-    "watch-css": "npm run build-css && node-sass src/ -o src/ --watch --recursive",
-    "start-js": "react-scripts start",
-    "start": "npm-run-all -p watch-css start-js",
-    "build": "npm run build-css && react-scripts build",
+    "build-css": "sass --quiet-deps --silence-deprecation=import,global-builtin,mixed-decls,legacy-js-api src/bootstrap-theme.scss:src/bootstrap-theme.css",
+    "start": "npm run build-css && react-scripts start",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider npm run build-css && NODE_OPTIONS=--openssl-legacy-provider react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
